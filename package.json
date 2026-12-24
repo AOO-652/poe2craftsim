@@ -1,0 +1,16 @@
+{
+  "name": "poe2craftsim",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @poe2craftsim/web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "pipeline:test": "uv run --directory pipeline pytest"
+  }
+}
