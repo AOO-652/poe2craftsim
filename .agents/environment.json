@@ -1,0 +1,3 @@
+{
+  "install": "bash -e -c 'if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install --no-frozen-lockfile; fi; if [ -f pipeline/uv.lock ]; then uv sync --directory pipeline --frozen; else uv sync --directory pipeline; fi'"
+}

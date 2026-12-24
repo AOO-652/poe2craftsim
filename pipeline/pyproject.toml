@@ -1,0 +1,22 @@
+[project]
+name = "poe2-pipeline"
+version = "0.1.0"
+description = "Offline multi-source ETL pipeline for poe2craftsim"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.0",
+    "pydantic>=2.10.0",
+    "pyyaml>=6.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/poe2_pipeline"]
