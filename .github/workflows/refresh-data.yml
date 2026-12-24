@@ -1,0 +1,79 @@
+name: Refresh PoE2 Data
+
+on:
+  schedule:
+    # Daily at 06:00 UTC
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Force rebuild even if upstream patch version matches manifest.json"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-poe2-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.21.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install pipeline dependencies
+        run: uv sync --directory pipeline --frozen
+
+      - name: Check upstream repoe-fork/poe2 patch version
+        id: check
+        run: uv run --directory pipeline poe2-check-update --github-output "$GITHUB_OUTPUT"
+
+      - name: Rebuild shards & verify
+        if: steps.check.outputs.update_available == 'true' || github.event.inputs.force == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          uv run --directory pipeline poe2-build-shards --force-fetch
+          pnpm pipeline:test
+          pnpm typecheck
+          pnpm test
+          pnpm build
+
+      - name: Open automated data refresh PR
+        if: steps.check.outputs.update_available == 'true' || github.event.inputs.force == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/data-refresh-${{ steps.check.outputs.latest }}
+          commit-message: "chore(data): refresh PoE2 shards to patch ${{ steps.check.outputs.latest }}"
+          title: "chore(data): refresh PoE2 data to patch ${{ steps.check.outputs.latest }}"
+          body: |
+            Automated data refresh triggered by upstream `repoe-fork/poe2` update.
+
+            - Previous patch: `${{ steps.check.outputs.current }}`
+            - New patch: `${{ steps.check.outputs.latest }}`
+
+            All automated checks (`pipeline:test`, `typecheck`, `test`, `build`) passed before opening this PR.
+
+            **Maintainer check before merge:** review `pipeline/rules/crafting_rules.yaml` for any new/changed/removed Omens, currencies, or Essences in this patch.
+          labels: automated,data-refresh
