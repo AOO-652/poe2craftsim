@@ -1,14 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { getWhittlingTargets, MVP_ITEM_SLOTS, type CraftingItem } from "../src/index.js";
+import { getWhittlingTargets, ITEM_CATEGORIES, type CraftingItem } from "../src/index.js";
 
 describe("engine scaffold", () => {
-  it("defines the 5 MVP item slots", () => {
-    expect(MVP_ITEM_SLOTS.map((s) => s.id)).toEqual([
-      "boots",
-      "rings",
-      "amulets",
-      "body_armour",
-      "bows",
+  it("defines all 7 PoE2 craftable item categories", () => {
+    expect(ITEM_CATEGORIES).toEqual([
+      "One-Hand Weapons",
+      "Two-Hand Weapons",
+      "Off-Hand",
+      "Armour",
+      "Jewellery",
+      "Jewels & Flasks",
+      "Endgame",
     ]);
   });
 

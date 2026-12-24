@@ -1,12 +1,10 @@
-from poe2_pipeline import MVP_ITEM_SLOTS, REPOE_POE2_REPO
+from poe2_pipeline import CATEGORY_ORDER, CRAFTABLE_ITEM_CLASSES, REPOE_POE2_REPO
 
 
-def test_mvp_item_slots() -> None:
+def test_all_craftable_classes_registered() -> None:
     assert REPOE_POE2_REPO == "repoe-fork/poe2"
-    assert list(MVP_ITEM_SLOTS.keys()) == [
-        "boots",
-        "rings",
-        "amulets",
-        "body_armour",
-        "bows",
-    ]
+    assert len(CRAFTABLE_ITEM_CLASSES) == 38
+    slugs = [c.slug for c in CRAFTABLE_ITEM_CLASSES]
+    assert len(slugs) == len(set(slugs))
+    for cls in CRAFTABLE_ITEM_CLASSES:
+        assert cls.category in CATEGORY_ORDER
