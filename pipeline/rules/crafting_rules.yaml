@@ -1,0 +1,219 @@
+# Patch-gated PoE2 crafting rules (verified against PoE2 1.0 / Conquerors of Wraeclast)
+patch: "1.0.1.2.2"
+
+limits:
+  max_crafted_mods: 1
+  max_desecrated_mods: 1
+  max_desecrated_with_putrefaction: 2
+  fracturing_min_mods: 4
+  rare_min_mods: 3
+  magic_max_prefixes: 1
+  magic_max_suffixes: 1
+
+currencies:
+  - id: transmutation
+    name: Orb of Transmutation
+    group: transmute
+    tier: normal
+    min_mod_level: 1
+    action: upgrade_normal_to_magic
+    enabled_in_patch: true
+  - id: greater_transmutation
+    name: Greater Orb of Transmutation
+    group: transmute
+    tier: greater
+    min_mod_level: 44
+    action: upgrade_normal_to_magic
+    enabled_in_patch: true
+  - id: perfect_transmutation
+    name: Perfect Orb of Transmutation
+    group: transmute
+    tier: perfect
+    min_mod_level: 70
+    action: upgrade_normal_to_magic
+    enabled_in_patch: true
+
+  - id: augmentation
+    name: Orb of Augmentation
+    group: augment
+    tier: normal
+    min_mod_level: 1
+    action: add_magic_mod
+    enabled_in_patch: true
+  - id: greater_augmentation
+    name: Greater Orb of Augmentation
+    group: augment
+    tier: greater
+    min_mod_level: 44
+    action: add_magic_mod
+    enabled_in_patch: true
+  - id: perfect_augmentation
+    name: Perfect Orb of Augmentation
+    group: augment
+    tier: perfect
+    min_mod_level: 70
+    action: add_magic_mod
+    enabled_in_patch: true
+
+  - id: regal
+    name: Regal Orb
+    group: regal
+    tier: normal
+    min_mod_level: 1
+    action: upgrade_magic_to_rare
+    enabled_in_patch: true
+  - id: greater_regal
+    name: Greater Regal Orb
+    group: regal
+    tier: greater
+    min_mod_level: 44
+    action: upgrade_magic_to_rare
+    enabled_in_patch: true
+  - id: perfect_regal
+    name: Perfect Regal Orb
+    group: regal
+    tier: perfect
+    min_mod_level: 70
+    action: upgrade_magic_to_rare
+    enabled_in_patch: true
+
+  - id: exalted
+    name: Exalted Orb
+    group: exalt
+    tier: normal
+    min_mod_level: 1
+    action: add_rare_mod
+    enabled_in_patch: true
+  - id: greater_exalted
+    name: Greater Exalted Orb
+    group: exalt
+    tier: greater
+    min_mod_level: 44
+    action: add_rare_mod
+    enabled_in_patch: true
+  - id: perfect_exalted
+    name: Perfect Exalted Orb
+    group: exalt
+    tier: perfect
+    min_mod_level: 70
+    action: add_rare_mod
+    enabled_in_patch: true
+
+  - id: chaos
+    name: Chaos Orb
+    group: chaos
+    tier: normal
+    min_mod_level: 1
+    action: replace_random_mod
+    enabled_in_patch: true
+  - id: greater_chaos
+    name: Greater Chaos Orb
+    group: chaos
+    tier: greater
+    min_mod_level: 44
+    action: replace_random_mod
+    enabled_in_patch: true
+  - id: perfect_chaos
+    name: Perfect Chaos Orb
+    group: chaos
+    tier: perfect
+    min_mod_level: 70
+    action: replace_random_mod
+    enabled_in_patch: true
+
+  - id: annulment
+    name: Orb of Annulment
+    group: annul
+    tier: normal
+    min_mod_level: 1
+    action: remove_random_mod
+    enabled_in_patch: true
+  - id: fracturing
+    name: Fracturing Orb
+    group: fracture
+    tier: normal
+    min_mod_level: 1
+    action: fracture_random_mod
+    enabled_in_patch: true
+  - id: vaal
+    name: Vaal Orb
+    group: corrupt
+    tier: normal
+    min_mod_level: 1
+    action: corrupt_item
+    enabled_in_patch: true
+
+# Explicit metadata for key crafting Omens (merged with official RePoE descriptions)
+omen_rules:
+  "Omen of Sinistral Exaltation":
+    applies_to: exalt
+    effect: force_prefix
+    enabled_in_patch: true
+  "Omen of Dextral Exaltation":
+    applies_to: exalt
+    effect: force_suffix
+    enabled_in_patch: true
+  "Omen of Greater Exaltation":
+    applies_to: exalt
+    effect: add_two_mods
+    enabled_in_patch: true
+  "Omen of Catalysing Exaltation":
+    applies_to: exalt
+    effect: consume_catalyst_quality
+    enabled_in_patch: true
+  "Omen of Sinistral Erasure":
+    applies_to: chaos
+    effect: remove_prefix
+    enabled_in_patch: true
+  "Omen of Dextral Erasure":
+    applies_to: chaos
+    effect: remove_suffix
+    enabled_in_patch: true
+  "Omen of Whittling":
+    applies_to: chaos
+    effect: remove_lowest_mod_level
+    enabled_in_patch: true
+  "Omen of Sinistral Annulment":
+    applies_to: annul
+    effect: remove_prefix
+    enabled_in_patch: true
+  "Omen of Dextral Annulment":
+    applies_to: annul
+    effect: remove_suffix
+    enabled_in_patch: true
+  "Omen of Light":
+    applies_to: annul
+    effect: remove_desecrated
+    enabled_in_patch: true
+  "Omen of Sinistral Crystallisation":
+    applies_to: perfect_essence
+    effect: remove_prefix
+    enabled_in_patch: true
+  "Omen of Dextral Crystallisation":
+    applies_to: perfect_essence
+    effect: remove_suffix
+    enabled_in_patch: true
+  "Omen of Sinistral Necromancy":
+    applies_to: desecrate
+    effect: force_prefix
+    enabled_in_patch: true
+  "Omen of Dextral Necromancy":
+    applies_to: desecrate
+    effect: force_suffix
+    enabled_in_patch: true
+  "Omen of Abyssal Echoes":
+    applies_to: desecrate_reveal
+    effect: reroll_unveil_once
+    enabled_in_patch: true
+  "Omen of Putrefaction":
+    applies_to: desecrate
+    effect: allow_extra_desecrated
+    enabled_in_patch: true
+
+disabled_or_removed:
+  - name: "Homogenising Omens"
+    reason: "Removed in later PoE2 patch — blocked so outdated guides cannot suggest it."
+  - name: "Scouring Orb"
+    reason: "PoE1 currency not present in PoE2."
+  - name: "Crafting Bench"
+    reason: "PoE1 system not present in PoE2."

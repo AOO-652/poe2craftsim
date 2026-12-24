@@ -11,6 +11,7 @@
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
+    "pipeline:build": "uv run --directory pipeline poe2-build-shards",
     "pipeline:test": "uv run --directory pipeline pytest"
   }
 }
