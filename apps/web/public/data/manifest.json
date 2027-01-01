@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "patch": "1.0.1.2.2",
-  "generatedAt": "2026-12-24T20:14:00.201311+00:00",
+  "patch": "1.0.1.2.3",
+  "generatedAt": "2027-01-01T14:49:35.631916+00:00",
   "sources": {
     "gameData": {
       "name": "repoe-fork/poe2",
       "url": "https://github.com/repoe-fork/poe2",
-      "patch": "1.0.1.2.2"
+      "patch": "1.0.1.2.3"
     },
     "weights": {
       "loadedOverlays": [],
